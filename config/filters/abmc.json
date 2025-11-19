@@ -1,0 +1,28 @@
+{
+  "defaults": { "sort": "death_date:desc,last_name:asc", "size": 100 },
+  "fields": {
+    "id":                 { "type": "keyword", "ops": ["eq","in"] },
+    "last_name":          { "type": "text",    "ops": ["eq","contains","nlike"], "phonetic": true },
+    "first_name":         { "type": "text",    "ops": ["eq","contains","nlike"] },
+    "middle_name":        { "type": "text",    "ops": ["eq","contains","nlike","isnull","notnull"] },
+    "suffix":             { "type": "keyword", "ops": ["eq","in","isnull","notnull"] },
+    "rank":               { "type": "keyword", "ops": ["eq","ne","in","nin"] },
+    "service_number":     { "type": "keyword", "ops": ["eq","in","like"] },
+    "serial_number":      { "type": "keyword", "ops": ["eq","in","like"] },
+    "unit":               { "type": "text",    "ops": ["eq","contains","nlike","in","nin"] },
+    "entry_state":        { "type": "keyword", "ops": ["eq","in"] },
+    "death_date":         { "type": "date",    "ops": ["eq","gt","gte","lt","lte","between","nbetween","isnull","notnull"] },
+    "plot":               { "type": "keyword", "ops": ["eq","in","isnull","notnull"] },
+    "row":                { "type": "keyword", "ops": ["eq","in","isnull","notnull"] },
+    "grave":              { "type": "keyword", "ops": ["eq","in","isnull","notnull"] },
+    "court":              { "type": "keyword", "ops": ["eq","in","isnull","notnull"] },
+    "wall":               { "type": "keyword", "ops": ["eq","in","isnull","notnull"] },
+    "crypt":              { "type": "keyword", "ops": ["eq","in","isnull","notnull"] },
+    "memorialized_location": { "type": "text", "ops": ["contains","nlike","isnull","notnull"] },
+    "cemetery":           { "type": "text",    "ops": ["contains","nlike","isnull","notnull"] },
+    "awards":             { "type": "text",    "ops": ["contains","isnull","notnull"] },
+    "service":            { "type": "keyword", "ops": ["eq","in"] },
+    "war":                { "type": "keyword", "ops": ["eq","in"] },
+    "notes":              { "type": "text",    "ops": ["contains","isnull","notnull"] }
+  }
+}

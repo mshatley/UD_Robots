@@ -1,0 +1,11 @@
+{
+  "defaults": { "sort": "year:desc,serial:asc", "size": 100 },
+  "fields": {
+    "id":     { "type": "keyword", "ops": ["eq","in"] },
+    "year":   { "type": "number",  "ops": ["eq","gt","gte","lt","lte","between","nbetween"] },
+    "serial": { "type": "text",    "ops": ["eq","like","contains","nlike"] },
+    "macr":   { "type": "keyword", "ops": ["eq","in","like"] },
+    "notes":  { "type": "text",    "ops": ["contains","nlike","isnull","notnull"] },
+    "type":   { "type": "text",    "ops": ["eq","contains","nlike"] }
+  }
+}

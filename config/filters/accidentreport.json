@@ -1,0 +1,13 @@
+{
+  "defaults": { "sort": "date:desc", "size": 100 },
+  "fields": {
+    "id":       { "type": "keyword", "ops": ["eq","in"] },
+    "macr":     { "type": "keyword", "ops": ["eq","in","like"] },
+    "date":     { "type": "date",    "ops": ["eq","gt","gte","lt","lte","between","nbetween"] },
+    "pilot":    { "type": "text",    "ops": ["eq","contains","nlike"], "phonetic": true },
+    "type":     { "type": "text",    "ops": ["eq","contains","nlike"] },
+    "serial":   { "type": "text",    "ops": ["eq","like","contains","nlike"] },
+    "location": { "type": "text",    "ops": ["eq","contains","nlike"] },
+    "unit":     { "type": "text",    "ops": ["eq","contains","nlike","in","nin"] }
+  }
+}

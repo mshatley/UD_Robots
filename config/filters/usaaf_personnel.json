@@ -1,0 +1,13 @@
+{
+  "defaults": { "sort": "lastname:asc,date:desc", "size": 100 },
+  "fields": {
+    "id":        { "type": "keyword", "ops": ["eq","in"] },
+    "asn":       { "type": "keyword", "ops": ["eq","in","like"] },
+    "firstname": { "type": "text",    "ops": ["eq","contains","nlike"] },
+    "lastname":  { "type": "text",    "ops": ["eq","contains","nlike"], "phonetic": true },
+    "rank":      { "type": "keyword", "ops": ["eq","ne","in","nin"] },
+    "state":     { "type": "keyword", "ops": ["eq","in"] },
+    "date":      { "type": "date",    "ops": ["eq","gt","gte","lt","lte","between","nbetween"] },
+    "details":   { "type": "text",    "ops": ["contains","nlike","isnull","notnull"] }
+  }
+}

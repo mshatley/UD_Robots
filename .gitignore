@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+env/
+venv/
+
+# Node / frontend
+node_modules/
+dist/
+build/
+
+# Environment
+.env
+.env.local
+
+# OS
+.DS_Store
+
+# Large legacy data we don't want in this repo
+MIA/
+data/
+etl/

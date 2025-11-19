@@ -1,0 +1,14 @@
+{
+  "defaults": { "sort": "loss_date:desc,name:asc", "size": 100 },
+  "fields": {
+    "id":           { "type": "keyword", "ops": ["eq","in"] },
+    "name":         { "type": "text",    "ops": ["eq","contains","nlike"], "phonetic": true },
+    "rank":         { "type": "keyword", "ops": ["eq","ne","in","nin"] },
+    "serial":       { "type": "keyword", "ops": ["eq","in","like"] },
+    "loss_date":    { "type": "date",    "ops": ["eq","gt","gte","lt","lte","between","nbetween"] },
+    "unit":         { "type": "text",    "ops": ["eq","contains","nlike","in","nin"] },
+    "home_state":   { "type": "keyword", "ops": ["eq","in"] },
+    "loss_location":{ "type": "text",    "ops": ["eq","contains","nlike"] },
+    "service":      { "type": "keyword", "ops": ["eq","in"] }
+  }
+}

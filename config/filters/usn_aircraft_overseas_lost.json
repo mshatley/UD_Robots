@@ -1,0 +1,16 @@
+{
+  "defaults": { "sort": "date:desc,buno:asc", "size": 100 },
+  "fields": {
+    "id":           { "type": "keyword", "ops": ["eq","in"] },
+    "date":         { "type": "date",    "ops": ["eq","gt","gte","lt","lte","between","nbetween"] },
+    "type":         { "type": "text",    "ops": ["eq","contains","nlike"] },
+    "buno":         { "type": "keyword", "ops": ["eq","in","like"] },
+    "squadron":     { "type": "keyword", "ops": ["eq","in","like"] },
+    "from_station": { "type": "text",    "ops": ["eq","contains","nlike"] },
+    "down":         { "type": "text",    "ops": ["eq","contains","nlike","isnull","notnull"] },
+    "area":         { "type": "text",    "ops": ["eq","contains","nlike","isnull","notnull"] },
+    "pilot":        { "type": "text",    "ops": ["eq","contains","nlike"], "phonetic": true },
+    "fate":         { "type": "text",    "ops": ["eq","contains","nlike","isnull","notnull"] }
+  },
+  "aliases": { "from": "from_station" }
+}

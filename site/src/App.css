@@ -1,0 +1,110 @@
+#root {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+}
+
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+.card {
+  padding: 2em;
+}
+
+.read-the-docs {
+  color: #888;
+}
+
+html, body {
+  height: 100%;
+}
+body {
+  margin: 0;
+}
+
+
+/* Comfortable spacing + minimal, neutral form styles */
+.search-form form {
+  display: grid;
+  gap: 1rem; /* ~16px */
+}
+.search-form fieldset {
+  margin-top: 0.5rem;
+}
+.search-form input[type="text"],
+.search-form input[type="search"],
+.search-form select,
+.search-form textarea {
+  padding: 0.625rem 0.75rem;            /* ~10px 12px */
+  border: 1px solid #e5e7eb;            /* gray-200 */
+  border-radius: 0.5rem;                 /* rounded-lg */
+  width: 100%;
+}
+.search-form input:focus,
+.search-form select:focus,
+.search-form textarea:focus {
+  outline: none;
+  border-color: #bfdbfe;                 /* blue-200 */
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.15); /* subtle blue ring */
+}
+
+/* Simple table styling: blue header + light zebra rows */
+main table thead th {
+  background: #eff6ff;                   /* blue-50 */
+}
+main table tbody tr:nth-child(even) {
+  background: #f9fafb;                   /* gray-50 */
+}
+
+.search-form .form-control {
+  padding: 0.625rem 0.75rem;
+  border: 1px solid #e5e7eb; /* gray-200 */
+  border-radius: 0.5rem;
+}
+.search-form .form-control:focus {
+  outline: none;
+  border-color: #bfdbfe;                 /* blue-200 */
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
+}
+
+.btn-primary {
+  background: #111827; /* gray-900 */
+  color: #fff;
+  border-radius: 0.6rem;
+  padding: 0.625rem 1rem;
+}
+.btn-primary:hover { background: #0f172a; } /* slate-900 */
+
+.tag {
+  background: #f3f4f6; /* gray-100 */
+  border: 1px solid #e5e7eb; /* gray-200 */
+  border-radius: 0.5rem;
+  padding: 0.125rem 0.5rem;
+  font-size: 12px;
+}

@@ -1,0 +1,14 @@
+{
+  "defaults": { "sort": "date:desc,macr:asc", "size": 100 },
+  "fields": {
+    "id":         { "type": "keyword", "ops": ["eq","in"] },
+    "macr":       { "type": "keyword", "ops": ["eq","in","like"] },
+    "number":     { "type": "keyword", "ops": ["eq","in","like"] },
+    "date":       { "type": "date",    "ops": ["eq","gt","gte","lt","lte","between","nbetween"] },
+    "type":       { "type": "text",    "ops": ["eq","contains","nlike"] },
+    "serial":     { "type": "text",    "ops": ["eq","like","contains","nlike"] },
+    "aair_group": { "type": "keyword", "ops": ["eq","in"] },
+    "squadron":   { "type": "keyword", "ops": ["eq","in","like"] },
+    "pilot":      { "type": "text",    "ops": ["eq","contains","nlike","isnull","notnull"], "phonetic": true }
+  }
+}
