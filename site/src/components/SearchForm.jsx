@@ -1,14 +1,46 @@
 // src/components/SearchForm.jsx
 import React, { useState } from "react";
 
-/*
-  Behavior:
-  - Default: no databases selected.
-  - Shows message: "Select database(s) to query to begin searching."
-  - Search button is to the right of the search box and disabled until at least one DB is selected.
-  - Filters are still per-database and only apply to that DB.
-*/
 
+/**
+ * SearchForm.jsx
+ *
+ * Multi-database search form with per-database filter builders.
+ *
+ * Features:
+ * - Multi-select database querying (none selected by default)
+ * - Free-text search input
+ * - Per-database structured filter builder
+ * - Type-aware operators (text, number, date)
+ * - Search button disabled until at least one database is selected
+ *
+ * Behavior:
+ * - User must select one or more databases before searching
+ * - Filters are scoped to individual databases
+ * - Empty filters are automatically excluded from submission
+ *
+ * Props:
+ * @param {Function} onSubmit - Callback fired when search is submitted
+ *   Receives:
+ *     {
+ *       query: string,
+ *       sources: string[],
+ *       fieldFilters: {
+ *         [databaseName]: Array<{
+ *           field: string,
+ *           op: string,
+ *           value: string|number,
+ *           value2?: string|number
+ *         }>
+ *       }
+ *     }
+ *
+ * @param {Object} [dbFields] - Optional override for database field definitions
+ * @param {string[]} [databases] - Optional override for database list
+ */
+
+
+// Searchable databases
 const DEFAULT_DATABASES = [
   "AAIR_Macr",
   "ABMC",
@@ -19,6 +51,7 @@ const DEFAULT_DATABASES = [
   "USN/USCG/USMC",
 ];
 
+// Field definitions per database
 const DEFAULT_DB_FIELDS = {
   AAIR_Macr: [
     { name: "result", type: "text" },
@@ -115,6 +148,18 @@ const DEFAULT_DB_FIELDS = {
   ],
 };
 
+
+/**
+ * Returns operator options based on field type.
+ *
+ * @param {"text"|"date"|"number"} type
+ * @returns {Array<{value: string, label: string}>}
+ *
+ * Operator behavior:
+ * - text: exact, contains, starts with, ends with
+ * - date: on, before, after, between
+ * - number: exact, greater than, less than, between
+ */
 function getOperatorOptions(type) {
   if (type === "date") {
     return [
@@ -140,6 +185,27 @@ function getOperatorOptions(type) {
   ];
 }
 
+
+/**
+ * SearchForm Component
+ *
+ * Manages:
+ * - Search queries
+ * - Selected databases
+ * - Per-database filter state
+ * - Filter builder UI state
+ *
+ * Internal State:
+ * @state query - Global search string
+ * @state selectedDbs - Array of selected database names
+ * @state filters - Active filters grouped by database
+ * @state builderState - Temporary filter builder state per database
+ *
+ * Submission:
+ * - Disabled if no databases selected
+ * - Filters with empty values are excluded
+ * - Calls onSubmit with structured payload
+ */
 export default function SearchForm({
   onSubmit,
   dbFields = DEFAULT_DB_FIELDS,

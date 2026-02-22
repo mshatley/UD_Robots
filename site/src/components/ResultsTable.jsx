@@ -1,6 +1,40 @@
 // src/components/ResultsTable.jsx
 import React from "react";
 
+/**
+ * ResultsTable.jsx
+ *
+ * Reusable table component for displaying API results with CSV export functionality.
+ *
+ * Features:
+ * - Dynamically generates columns based on row object keys
+ * - Client-side CSV generation and download
+ * - Optional server-side export support
+ * - Graceful fallback to client export if server export fails
+ * - Horizontal scrolling
+ *
+ * Props:
+ * @param {string} source - Name of the data source (used in heading and filename)
+ * @param {Array<Object>} rows - Array of objects representing table rows
+ * @param {Function} [getExportUrl] - Optional function that returns a server export URL for the given source
+ *
+ * Behavior:
+ * - If rows is empty or undefined, the component renders null
+ * - If getExportUrl is provided, an export button is shown
+ * - CSV export always available via client-side generation
+ */
+
+
+/**
+ * Escapes values for safe inclusion in a CSV cell.
+ *
+ * - Converts null/undefined to empty string
+ * - Wraps values containing quotes, commas, or newlines in double quotes
+ * - Escapes internal double quotes by doubling them
+ *
+ * @param {*} value - The cell value to escape
+ * @returns {string} CSV-safe string
+ */
 function escapeCsvCell(value) {
   if (value === null || value === undefined) return "";
   const s = String(value);
@@ -8,6 +42,14 @@ function escapeCsvCell(value) {
   return s;
 }
 
+
+/**
+ * Converts an array of row objects into a CSV string.
+ *
+ * @param {Array<string>} cols - Array of column names
+ * @param {Array<Object>} rows - Array of row objects
+ * @returns {string} CSV formatted string (header + rows)
+ */
 function rowsToCsv(cols, rows) {
   const header = cols.map((c) => escapeCsvCell(c)).join(",");
   const body = rows
@@ -16,6 +58,17 @@ function rowsToCsv(cols, rows) {
   return header + "\n" + body;
 }
 
+
+/**
+ * ResultsTable Component
+ *
+ * Renders a styled table of results and provides CSV export options.
+ *
+ * Export Options:
+ * 1. Client-side CSV download (generated in browser)
+ * 2. Optional server-side export (opens in new tab)
+ *    - Falls back to client export if server export fails
+ */
 export default function ResultsTable({ source, rows, getExportUrl }) {
   if (!rows?.length) return null;
 
@@ -23,6 +76,7 @@ export default function ResultsTable({ source, rows, getExportUrl }) {
   const exportHref = getExportUrl ? getExportUrl(source) : null;
 
   const downloadClientCsv = () => {
+    // Generates CSV file from current rows and triggers browser download.
     try {
       const csv = rowsToCsv(cols, rows);
       const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });

@@ -3,6 +3,41 @@ import Header from "./components/Header";
 import SearchForm from "./components/SearchForm";
 import ResultsTable from "./components/ResultsTable";
 
+
+/**
+ * App.jsx
+ *
+ * Root application component for the search tool.
+ *
+ * Responsibilities:
+ * - Maintains global search state
+ * - Handles search submissions
+ * - Stores and renders search results
+ * - Generates server export URLs
+ * - Coordinates SearchForm and ResultsTable components
+ *
+ * Architecture:
+ * SearchForm → handleSearch → results state → ResultsTable
+ */
+
+
+/**
+ * App Component
+ *
+ * Global State:
+ * @state results - Object keyed by source name
+ *   {
+ *     [sourceName]: Array<rowObject>
+ *   }
+ *
+ * @state lastSearch - Stores most recent search parameters
+ *   {
+ *     query: string,
+ *     fieldFilters: {
+ *       [sourceName]: Filter[]
+ *     }
+ *   }
+ */
 export default function App() {
   const [results, setResults] = useState({});
   const [lastSearch, setLastSearch] = useState({
@@ -10,7 +45,15 @@ export default function App() {
     fieldFilters: {},
   });
 
-  // Demo search handler (keeps the shape your backend expects)
+  // Demo search handler (keeps the shape the backend expects)
+  /**
+ * Handles search submission from SearchForm.
+ *
+ * @param {Object} payload
+ * @param {string} payload.query - Global search text
+ * @param {string[]} payload.sources - Selected databases
+ * @param {Object} payload.fieldFilters - Filters grouped by database
+ */
   const handleSearch = ({ query, sources, fieldFilters }) => {
     const demo = (s, i = 1) => ({
       id: i,
@@ -28,8 +71,17 @@ export default function App() {
     setLastSearch({ query: query || "", fieldFilters: fieldFilters || {} });
   };
 
-  // Export URL generator (server-side export)
-  const getExportUrl = (source) => {
+/**
+ * Generates server-side CSV export URL for a given source.
+ *
+ * @param {string} source - Database name
+ * @returns {string} Fully constructed export endpoint URL
+ *
+ * Query Parameters:
+ * - q: global search query
+ * - filters: JSON-encoded field filters for this source
+ * - size: maximum number of records (server-enforced cap)
+ */  const getExportUrl = (source) => {
     const params = new URLSearchParams();
     if (lastSearch.query) params.set("q", lastSearch.query);
     const ff = lastSearch.fieldFilters?.[source];
