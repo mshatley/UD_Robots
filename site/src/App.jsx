@@ -54,6 +54,7 @@ export default function App() {
  * @param {string[]} payload.sources - Selected databases
  * @param {Object} payload.fieldFilters - Filters grouped by database
  */
+  /*
   const handleSearch = ({ query, sources, fieldFilters }) => {
     const demo = (s, i = 1) => ({
       id: i,
@@ -70,7 +71,27 @@ export default function App() {
     setResults(next);
     setLastSearch({ query: query || "", fieldFilters: fieldFilters || {} });
   };
+*/
+  const handleSearch = async ({ query, sources, fieldFilters }) => {
+    try {
+      const response = await fetch("/api/search", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ query, sources, fieldFilters }),
+      });
+      if (!response.ok) {
+        throw new Error("Search request failed");
+      }
+      const data = await response.json();
 
+      setResults(data);
+      setLastSearch({ query: query || "", fieldFilters: fieldFilters || {} });
+    } catch (err) {
+      console.error("Search error:", err);
+    }
+  };
 /**
  * Generates server-side CSV export URL for a given source.
  *

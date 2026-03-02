@@ -19,7 +19,7 @@
     "wall":               { "type": "keyword", "ops": ["eq","in","isnull","notnull"] },
     "crypt":              { "type": "keyword", "ops": ["eq","in","isnull","notnull"] },
     "memorialized_location": { "type": "text", "ops": ["contains","nlike","isnull","notnull"] },
-    "cemetery":           { "type": "text",    "ops": ["contains","nlike","isnull","notnull"] },
+    "cemetary":           { "type": "text",    "ops": ["contains","nlike","isnull","notnull"] },
     "awards":             { "type": "text",    "ops": ["contains","isnull","notnull"] },
     "service":            { "type": "keyword", "ops": ["eq","in"] },
     "war":                { "type": "keyword", "ops": ["eq","in"] },

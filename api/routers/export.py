@@ -21,9 +21,9 @@ TABLES: Dict[str, Dict[str, Any]] = {
         "fields": [
             "id","last_name","first_name","middle_name","suffix","rank","service_number","serial_number",
             "unit","entry_state","death_date","plot","row","grave","court","wall","crypt",
-            "memorialized_location","cemetery","awards","service","war","notes"
+            "memorialized_location","cemetary","awards","service","war","notes"
         ],
-        "q_like": ["last_name","first_name","middle_name","unit","cemetery","awards","notes"],
+        "q_like": ["last_name","first_name","middle_name","unit","cemetary","awards","notes"],
         "default_order": "death_date DESC, last_name ASC",
     },
     "accidentreport": {
@@ -56,6 +56,53 @@ TABLES: Dict[str, Dict[str, Any]] = {
         "q_like": ["type","buno","squadron","from","down","area","pilot","fate"],
         "default_order": "date DESC, buno ASC",
     },
+    "AAIR_Macr": {
+        "table": "AAIR_MACR",
+        "fields": ["id", "macr", "number", "date", "type", "serial", "aair_group", "squadron", "pilot"],
+        "q_like": ["pilot", "type", "serial", "macr", "squadron"],
+        "default_order": "date DESC, macr ASC",
+    },
+    "ABMC": {
+        "table": "ABMC_list",
+        "fields": [
+            "id","last_name","first_name","middle_name","suffix","rank","service_number","serial_number",
+            "unit","entry_state","death_date","plot","row","grave","court","wall","crypt",
+            "memorialized_location","cemetary","awards","service","war","notes"
+        ],
+        "q_like": ["last_name","first_name","middle_name","unit","cemetary","awards","notes"],
+        "default_order": "death_date DESC, last_name ASC",
+    },
+    "Accident Report.com": {
+        "table": "accidentreport",
+        "fields": ["id","macr","date","pilot","type","serial","location","unit"],
+        "q_like": ["pilot","type","serial","macr","location","unit"],
+        "default_order": "date DESC, id ASC",
+    },
+    "DPAA Missing": {
+        "table": "DPAA_missing",
+        "fields": ["id","name","rank","serial","loss_date","unit","home_state","loss_location","service"],
+        "q_like": ["name","rank","serial","unit","home_state","loss_location","service"],
+        "default_order": "loss_date DESC, id ASC",
+    },
+    "USAAF Aircraft": {
+        "table": "USAAF",
+        "fields": ["id","year","serial","macr","notes","type"],
+        "q_like": ["serial","macr","type","notes","year"],
+        "default_order": "year DESC, serial ASC",
+    },
+    "USN/USCG/USMC": {
+        "table": "USN_aircraft_overseas_lost",
+        "fields": ["id","date","type","buno","squadron","from","down","area","pilot","fate"],
+        "q_like": ["type","buno","squadron","from","down","area","pilot","fate"],
+        "default_order": "date DESC, buno ASC",
+    },
+    "USAAF Personnel": {
+        "table": "USAAF_personnel",
+        "fields": ["id","asn","firstname","lastname","rank","state","date","details"],
+        "q_like": ["firstname","lastname","rank","state","asn","details"],
+        "default_order": "lastname ASC, date DESC",
+    },
+
 }
 
 # operators allowlist -> (sql_fragment_builder, expects_two_values?)
