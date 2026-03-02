@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from api.routers import export 
+from api.routers import export, search
 
 app = FastAPI(
     title="WW2 Search API",
@@ -8,12 +8,13 @@ app = FastAPI(
     description="Backend API for Project Recover WW2 Search Tool"
 )
 
-# --- CORS setup so your React app can reach the API ---
+# --- CORS setup so React app can reach the API ---
 origins = [
-    "http://localhost:5173",  # vite dev server
+    "http://localhost:5173",
     "http://127.0.0.1:5173",
-    "https://robots.udel.edu",  # production site (adjust when deployed)
+    "https://robots.udel.edu",
 ]
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=origins,
@@ -24,6 +25,7 @@ app.add_middleware(
 
 # --- Routers ---
 app.include_router(export.router, prefix="/api")
+app.include_router(search.router, prefix="/api")
 
 @app.get("/api/health")
 def health_check():
